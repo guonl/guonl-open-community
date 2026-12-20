@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>APIFlow — API 全生命周期管理与流程编排平台 | guonl 开源社区</title>
+  <meta name="description" content="APIFlow：开箱即用的 API 管理系统。自动收集接口、类 Postman 在线调试、流程编排、AI 辅助生成测试数据与文档，附网关统一权限与审计。">
+  <meta name="theme-color" content="#f5f4ef">
+  <link rel="canonical" href="https://open.guonl.cn/projects/api-manage-flow.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/mark.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="APIFlow — API 全生命周期管理与流程编排平台">
+  <meta property="og:description" content="自动收集接口、在线调试、流程编排与 AI 辅助，附网关统一权限。">
+  <meta property="og:url" content="https://open.guonl.cn/projects/api-manage-flow.html">
+  <meta property="og:image" content="https://open.guonl.cn/assets/images/api-manage-flow.svg">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("guonl-theme");
+        var dark = saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.setAttribute("data-theme", "dark");
+        window.__initialTheme = dark ? "dark" : "light";
+      } catch (e) { window.__initialTheme = "light"; }
+    })();
+  </script>
+</head>
+<body data-page="project">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html" aria-label="guonl 开源社区首页">
+        <img class="brand-mark" src="../assets/images/mark.svg" alt="" width="34" height="34">
+        <span class="brand-copy">
+          <span class="brand-name">guonl</span>
+          <span class="brand-sub">Open Source</span>
+        </span>
+      </a>
+      <nav aria-label="主导航">
+        <ul class="nav-links">
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="index.html" class="is-active">项目</a></li>
+          <li><a href="../index.html#about">理念</a></li>
+          <li><a href="https://github.com/guonl" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-github" href="https://github.com/guonl/guonl-api-manage-flow" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="切换到深色模式">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-label="打开菜单">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="detail-hero">
+      <div class="container">
+        <nav class="breadcrumbs reveal" aria-label="面包屑">
+          <a href="../index.html">首页</a>
+          <span class="sep">/</span>
+          <a href="index.html">项目</a>
+          <span class="sep">/</span>
+          <span>APIFlow</span>
+        </nav>
+
+        <div class="detail-head">
+          <div class="reveal">
+            <h1 class="detail-title">APIFlow</h1>
+            <p class="detail-tagline">
+              API 全生命周期管理与流程编排平台。让接口从被采集、被调试、被编排，
+              到被授权访问，都发生在同一个工作台里。
+            </p>
+            <div class="detail-badges">
+              <span class="badge"><i class="lang-dot java"></i>Java 17</span>
+              <span class="badge">Spring Boot</span>
+              <span class="badge">Spring AI</span>
+              <span class="badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.8 6.3.8-4.7 4.4 1.3 6.2L12 17.9 6.4 20.2l1.3-6.2L3 9.6l6.3-.8Z"/></svg>
+                2 stars
+              </span>
+              <span class="badge">Apache-2.0</span>
+            </div>
+          </div>
+          <div class="detail-actions reveal d1">
+            <a class="btn btn-primary" href="https://github.com/guonl/guonl-api-manage-flow" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+              Star on GitHub
+            </a>
+            <a class="btn btn-ghost" href="#quickstart">快速开始</a>
+          </div>
+        </div>
+
+        <div class="detail-cover reveal d2">
+          <div class="browser-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="browser-url">localhost:8081 / workflow / order-create</span>
+          </div>
+          <img src="../assets/images/api-manage-flow.svg" alt="APIFlow 接口调试与流程编排界面">
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="detail-layout">
+        <div class="detail-main">
+          <section class="prose reveal">
+            <h2 class="block-title"><span class="idx">01</span>关于这个项目</h2>
+            <p>
+              APIFlow 解决的是微服务团队里最常见的三类重复劳动：
+              新接口写完要手工整理文档、联调时要在 Postman 里反复填参数、
+              接口上线后权限散落在各个网关配置里。
+            </p>
+            <p>
+              接入应用只需要引入 <strong>api-manage-tools</strong>，通过 actuator
+              自动上报全部接口元数据，管理端一键同步并自动 diff 新增、更新与下线。
+              在此基础上，APIFlow 提供类 Postman 调试、可视化流程编排、AI 辅助，
+              以及面向网关的消费者—角色—权限点统一授权。
+            </p>
+            <p>
+              它的目标不是替代 Postman 或网关，而是把“接口从代码到被安全调用”
+              之间的环节，收进一个可观测、可审计的工作台。
+            </p>
+          </section>
+
+          <section class="reveal">
+            <h2 class="block-title"><span class="idx">02</span>核心能力</h2>
+            <div class="feature-grid">
+              <div class="feature-item">
+                <span class="feature-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+                </span>
+                <div>
+                  <h4>零侵入接口采集</h4>
+                  <p>引入工具包即可通过 actuator 上报接口与出入参，一键同步并按 API 编码稳定 diff。</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <span class="feature-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M13 5l-2 14"/></svg>
+                </span>
+                <div>
+                  <h4>类 Postman 调试</h4>
+                  <p>Method / Headers / Query / Body 全支持，代理超时控制，历史调用可回填模板。</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <span class="feature-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="6" height="5" rx="1.5"/><rect x="15" y="15" width="6" height="5" rx="1.5"/><path d="M9 6.5h4a3 3 0 0 1 3 3v3a3 3 0 0 0 3 3"/><path d="M9 17.5h3a3 3 0 0 0 3-3v-2"/></svg>
+                </span>
+                <div>
+                  <h4>可视化流程编排</h4>
+                  <p>HTTP / DELAY 步骤、{{var}} 变量渲染、JSONPath 出参提取、断言与失败策略。</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <span class="feature-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16Z"/></svg>
+                </span>
+                <div>
+                  <h4>AI 助手</h4>
+                  <p>生成测试数据、分析响应结果、按接口生成文档，一句话生成可执行流程。</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <span class="feature-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v5H4zM4 15h16v5H4z"/><path d="M8 9v6M16 9v6"/></svg>
+                </span>
+                <div>
+                  <h4>AI 批量治理</h4>
+                  <p>批量注释、文档与测试数据任务异步执行，结果进入建议列表，人工采纳后写回。</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <span class="feature-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+                </span>
+                <div>
+                  <h4>网关与统一权限</h4>
+                  <p>AppKey / Secret、HMAC 验签、消费者—角色—权限点、发布回滚与审计日志。</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="quickstart" class="reveal">
+            <h2 class="block-title"><span class="idx">03</span>快速开始</h2>
+            <div class="code-card">
+              <div class="code-head">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span class="code-tab">bash · JDK 17+ / Maven 3.8+ / MySQL 8</span>
+                <button class="copy-btn" type="button" data-copy="#api-start">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                  复制
+                </button>
+              </div>
+              <pre id="api-start"><code><span class="c"># 1. 初始化数据库</span>
+mysql -u root -p &lt; doc/sql/api-manage-v2.sql
+mysql -u root -p &lt; doc/sql/api-manage-v3-gateway.sql
+mysql -u root -p &lt; doc/sql/api-manage-v4-ops.sql
+
+<span class="c"># 2. 构建并启动</span>
+mvn clean package -DskipTests
+java -jar api-manage-admin/target/api-manage-admin-0.0.1-SNAPSHOT.jar \
+  --server.port=8081
+
+<span class="c"># 3. 打开控制台</span>
+<span class="s">http://localhost:8081</span>
+<span class="c"># 默认账号 admin / admin123，登录后请尽快修改密码</span></code></pre>
+            </div>
+            <p style="margin-top:16px;font-size:13px;color:var(--ink-mute);">
+              让宿主应用上报接口：引入 api-manage-tools 依赖，并暴露
+              <code>management.endpoints.web.exposure.include=health,api-manage</code>。
+            </p>
+          </section>
+
+          <section class="reveal">
+            <h2 class="block-title"><span class="idx">04</span>技术栈</h2>
+            <div class="tech-chips">
+              <span class="tech-chip">Java 17</span>
+              <span class="tech-chip">Spring Boot</span>
+              <span class="tech-chip">Spring AI 2.0.1</span>
+              <span class="tech-chip">MyBatis</span>
+              <span class="tech-chip">MySQL 8</span>
+              <span class="tech-chip">Thymeleaf</span>
+              <span class="tech-chip">Actuator</span>
+              <span class="tech-chip">Spring Cloud Gateway</span>
+              <span class="tech-chip">Maven</span>
+              <span class="tech-chip">Docker</span>
+            </div>
+          </section>
+        </div>
+
+        <aside class="detail-aside reveal d1">
+          <div class="aside-card">
+            <h3>Project info</h3>
+            <dl class="aside-meta">
+              <div><dt>仓库</dt><dd>guonl-api-manage-flow</dd></div>
+              <div><dt>主语言</dt><dd><i class="lang-dot java"></i>Java</dd></div>
+              <div><dt>协议</dt><dd>Apache-2.0</dd></div>
+              <div><dt>Stars</dt><dd>2</dd></div>
+              <div><dt>状态</dt><dd>持续维护</dd></div>
+            </dl>
+            <div style="height:18px"></div>
+            <a class="btn btn-primary" href="https://github.com/guonl/guonl-api-manage-flow" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+              查看源码
+            </a>
+            <p class="aside-note">如果这个项目对你有帮助，欢迎点一个 Star。</p>
+          </div>
+
+          <div class="aside-card">
+            <h3>Resources</h3>
+            <ul class="aside-links">
+              <li><a href="https://github.com/guonl/guonl-api-manage-flow#readme" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2V5Z"/><path d="M8 7h6M8 11h6"/></svg>
+                README 文档
+                <svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a></li>
+              <li><a href="https://github.com/guonl/guonl-api-manage-flow/issues" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>
+                问题反馈
+                <svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a></li>
+              <li><a href="index.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                全部项目
+              </a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+
+      <nav class="detail-nav reveal" aria-label="项目导航">
+        <a href="vid-crawler.html">
+          <span class="nav-label">← Previous</span>
+          <span class="nav-name">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+            vidc
+          </span>
+        </a>
+        <a class="next" href="mysql-web-studio.html">
+          <span class="nav-label">Next →</span>
+          <span class="nav-name">
+            MySQL Web Studio
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="footer" style="margin-top:80px;">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html">
+            <img class="brand-mark" src="../assets/images/mark.svg" alt="" width="34" height="34">
+            <span class="brand-copy">
+              <span class="brand-name">guonl</span>
+              <span class="brand-sub">Open Source</span>
+            </span>
+          </a>
+          <p>把真实工作中的重复劳动，打磨成可以被更多人使用的开源工具。全部项目基于 Apache-2.0 协议开放。</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="../index.html">首页</a></li>
+            <li><a href="index.html">全部项目</a></li>
+            <li><a href="../index.html#about">社区理念</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Projects</h4>
+          <ul>
+            <li><a href="api-manage-flow.html">APIFlow</a></li>
+            <li><a href="mysql-web-studio.html">MySQL Web Studio</a></li>
+            <li><a href="spring-ai-flow.html">Spring AI Flow</a></li>
+            <li><a href="vid-crawler.html">vidc</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Elsewhere</h4>
+          <ul>
+            <li><a href="https://github.com/guonl" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://github.com/guonl/guonl-open-community" target="_blank" rel="noopener">本站源码</a></li>
+            <li><a href="https://github.com/guonl/guonl-open-community/issues" target="_blank" rel="noopener">问题反馈</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> guonl · 保留所有权利</span>
+        <span class="footer-status"><i></i>MADE FOR BUILDERS</span>
+        <span>Apache-2.0 <span class="dot">·</span> open.guonl.cn</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>

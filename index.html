@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>guonl 开源社区 — 把想法打磨成工具</title>
+  <meta name="description" content="guonl 开源社区：由一线研发打造的开源空间，专注 API 治理、AI 编排、数据库工具与本地媒体工具。全部项目 Apache-2.0 开源。">
+  <meta name="theme-color" content="#f5f4ef">
+  <link rel="canonical" href="https://open.guonl.cn/">
+  <link rel="icon" type="image/svg+xml" href="assets/images/mark.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="guonl 开源社区">
+  <meta property="og:title" content="guonl 开源社区 — 把想法打磨成工具">
+  <meta property="og:description" content="专注 API 治理、AI 编排、数据库工具与本地媒体工具的开源社区。">
+  <meta property="og:url" content="https://open.guonl.cn/">
+  <meta property="og:image" content="https://open.guonl.cn/assets/images/spring-ai-flow-editor.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("guonl-theme");
+        var dark = saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.setAttribute("data-theme", "dark");
+        window.__initialTheme = dark ? "dark" : "light";
+      } catch (e) {
+        window.__initialTheme = "light";
+      }
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "guonl 开源社区",
+    "url": "https://open.guonl.cn",
+    "sameAs": ["https://github.com/guonl"],
+    "description": "专注 API 治理、AI 编排、数据库工具与本地媒体工具的开源社区。"
+  }
+  </script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html" aria-label="guonl 开源社区首页">
+        <img class="brand-mark" src="assets/images/mark.svg" alt="" width="34" height="34">
+        <span class="brand-copy">
+          <span class="brand-name">guonl</span>
+          <span class="brand-sub">Open Source</span>
+        </span>
+      </a>
+
+      <nav aria-label="主导航">
+        <ul class="nav-links">
+          <li><a href="index.html" class="is-active">首页</a></li>
+          <li><a href="#projects">项目</a></li>
+          <li><a href="projects/index.html">全部项目</a></li>
+          <li><a href="#about">理念</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="nav-github" href="https://github.com/guonl" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="切换到深色模式">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-label="打开菜单">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-grid"></div>
+        <div class="hero-glow hero-glow-a"></div>
+        <div class="hero-glow hero-glow-b"></div>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy reveal">
+          <span class="hero-badge">
+            <b>OPEN SOURCE</b>
+            Apache-2.0 · 持续构建中
+          </span>
+
+          <h1 class="hero-title">
+            <span class="line">把想法，</span>
+            <span class="line accent-line"><span class="grad-text">打磨成工具。</span></span>
+          </h1>
+
+          <p class="hero-desc">
+            <strong>guonl 开源社区</strong>，一个由一线研发打造的开源空间。我们专注于
+            API 治理、AI 编排、数据库与本地媒体工具——不做演示品，
+            只做能被每天使用的软件。
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="projects/index.html">
+              浏览开源项目
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/guonl" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+              在 GitHub 关注
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <div class="num"><span>4</span><small>个</small></div>
+              <div class="label">开源项目</div>
+            </div>
+            <div class="hero-stat">
+              <div class="num"><span>3</span><small>种</small></div>
+              <div class="label">主语言</div>
+            </div>
+            <div class="hero-stat">
+              <div class="num">100<small>%</small></div>
+              <div class="label">Apache-2.0</div>
+            </div>
+            <div class="hero-stat">
+              <div class="num">Local<small> first</small></div>
+              <div class="label">数据自持</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal d2">
+          <div class="orbit" aria-hidden="true">
+            <span class="orbit-ring"></span>
+            <span class="orbit-ring"></span>
+            <span class="orbit-dot"></span>
+            <span class="orbit-dot dot-2"></span>
+          </div>
+
+          <div class="float-chip chip-a">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg>
+            <span>4 个项目<small>ALL APACHE-2.0</small></span>
+          </div>
+
+          <div class="console" aria-label="项目状态面板">
+            <div class="console-bar">
+              <span class="console-dots"><i></i><i></i><i></i></span>
+              <span class="console-path">guonl@open-source ~ status</span>
+              <span class="console-live"><i></i>ONLINE</span>
+            </div>
+            <div class="console-body">
+              <p class="console-label">Repositories</p>
+              <div class="console-list">
+                <div class="console-row">
+                  <span class="lang-dot" style="background:#e8a33d"></span>
+                  <span class="name">guonl-api-manage-flow</span>
+                  <span class="tag">API PLATFORM</span>
+                  <span class="ok">● active</span>
+                </div>
+                <div class="console-row">
+                  <span class="lang-dot" style="background:#3b82f6"></span>
+                  <span class="name">guonl-mysql-web-studio</span>
+                  <span class="tag">DATABASE</span>
+                  <span class="ok">● active</span>
+                </div>
+                <div class="console-row">
+                  <span class="lang-dot" style="background:#e8a33d"></span>
+                  <span class="name">guonl-spring-ai-flow</span>
+                  <span class="tag">AI FLOW</span>
+                  <span class="ok">● active</span>
+                </div>
+                <div class="console-row">
+                  <span class="lang-dot" style="background:#3fb950"></span>
+                  <span class="name">guonl-vid-crawler</span>
+                  <span class="tag">LOCAL MEDIA</span>
+                  <span class="ok">● active</span>
+                </div>
+              </div>
+
+              <div class="console-divider"></div>
+
+              <div class="console-code"><span class="c-mute">$</span> <span class="c-accent">git clone</span> https://github.com/guonl/guonl-spring-ai-flow
+<span class="c-mute">→</span> clone complete, <span class="c-green">ready to run</span>
+<span class="c-mute">$</span> <span class="c-accent">mvn</span> spring-boot:run
+<span class="c-mute">→</span> http://localhost:8080  <span class="c-green">✓</span></div>
+
+              <div class="console-tags">
+                <span>Java 17</span>
+                <span>Spring AI</span>
+                <span>React</span>
+                <span>MCP</span>
+                <span>MySQL</span>
+                <span>Python</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-main">
+            <span class="eyebrow">01 / Projects</span>
+            <h2 class="section-title">四个项目，四个真实场景</h2>
+            <p class="section-desc">
+              从接口治理到 AI 编排，从数据库客户端到本地视频工具。
+              每个项目都源自真实工作中的重复劳动，并且已经可以被直接使用。
+            </p>
+          </div>
+          <a class="section-link" href="projects/index.html">
+            全部项目
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+
+        <div class="projects-grid">
+          <!-- 01 APIFlow -->
+          <a class="project-card project-card--wide reveal" href="projects/api-manage-flow.html">
+            <div class="project-cover">
+              <img src="assets/images/api-manage-flow.svg" alt="APIFlow 接口调试与流程编排界面" loading="lazy">
+              <div class="project-cover-top">
+                <span class="project-index">01 / API PLATFORM</span>
+                <span class="lang-pill"><i class="lang-dot java"></i>Java</span>
+              </div>
+              <div class="project-cover-caption">
+                <span>接口调试 · 流程编排 · 网关鉴权</span>
+                <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-title-row">
+                <h3 class="project-title">APIFlow</h3>
+                <span class="project-badge">api-manage-flow</span>
+              </div>
+              <p class="project-desc">
+                开箱即用的 API 管理系统：自动收集接入应用的全部接口，类 Postman
+                在线调试，A 接口出参到 B 接口入参自动衔接，并让 AI 生成测试数据、
+                接口文档与编排流程。
+              </p>
+              <div class="project-tags">
+                <span>接口自动采集</span>
+                <span>流程编排</span>
+                <span>AI 助手</span>
+                <span>网关统一权限</span>
+              </div>
+              <div class="project-meta">
+                <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.8 6.3.8-4.7 4.4 1.3 6.2L12 17.9 6.4 20.2l1.3-6.2L3 9.6l6.3-.8Z"/></svg>2</span>
+                <span class="meta-item">Apache-2.0</span>
+                <span class="meta-item">Spring Boot · Spring AI</span>
+                <span class="spacer"></span>
+                <span class="go">查看项目
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 02 MySQL Web Studio -->
+          <a class="project-card reveal" href="projects/mysql-web-studio.html">
+            <div class="project-cover">
+              <img src="assets/images/mysql-studio-query.jpg" alt="MySQL Web Studio 查询工作台" loading="lazy">
+              <div class="project-cover-top">
+                <span class="project-index">02</span>
+                <span class="lang-pill"><i class="lang-dot ts"></i>TypeScript</span>
+              </div>
+              <div class="project-cover-caption">
+                <span>SQL WORKBENCH</span>
+                <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-title-row">
+                <h3 class="project-title">MySQL Web Studio</h3>
+                <span class="project-badge">database</span>
+              </div>
+              <p class="project-desc">
+                纯前端的 MySQL 客户端。管理连接、浏览库表、执行 SQL、导出数据，
+                内置 SQL AI 助手，并提供 Web、Chrome 插件与 Electron 桌面三种形态。
+              </p>
+              <div class="project-tags">
+                <span>React 18</span>
+                <span>CodeMirror 6</span>
+                <span>表设计器</span>
+                <span>SQL AI</span>
+              </div>
+              <div class="project-meta">
+                <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.8 6.3.8-4.7 4.4 1.3 6.2L12 17.9 6.4 20.2l1.3-6.2L3 9.6l6.3-.8Z"/></svg>3</span>
+                <span class="meta-item">Apache-2.0</span>
+                <span class="spacer"></span>
+                <span class="go">查看项目
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 03 Spring AI Flow -->
+          <a class="project-card reveal d1" href="projects/spring-ai-flow.html">
+            <div class="project-cover">
+              <img src="assets/images/spring-ai-flow-editor.jpg" alt="Spring AI Flow 可视化 DAG 编排画布" loading="lazy">
+              <div class="project-cover-top">
+                <span class="project-index">03</span>
+                <span class="lang-pill"><i class="lang-dot java"></i>Java</span>
+              </div>
+              <div class="project-cover-caption">
+                <span>DAG ORCHESTRATION</span>
+                <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-title-row">
+                <h3 class="project-title">Spring AI Flow</h3>
+                <span class="project-badge">ai flow</span>
+              </div>
+              <p class="project-desc">
+                把业务场景抽象为可视化 DAG 流程。14 种节点类型覆盖文本、图片、
+                Excel、条件分支、循环、RAG 与工具调用，支持串行、并行与汇流聚合。
+              </p>
+              <div class="project-tags">
+                <span>14 种节点</span>
+                <span>RAG 知识库</span>
+                <span>MCP</span>
+                <span>运行观测</span>
+              </div>
+              <div class="project-meta">
+                <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.8 6.3.8-4.7 4.4 1.3 6.2L12 17.9 6.4 20.2l1.3-6.2L3 9.6l6.3-.8Z"/></svg>1</span>
+                <span class="meta-item">Apache-2.0</span>
+                <span class="spacer"></span>
+                <span class="go">查看项目
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 04 vidc -->
+          <a class="project-card project-card--wide project-card--flip reveal" href="projects/vid-crawler.html">
+            <div class="project-cover">
+              <img src="assets/images/vidc-player.jpg" alt="vidc 内置视频播放器" loading="lazy">
+              <div class="project-cover-top">
+                <span class="project-index">04 / LOCAL MEDIA</span>
+                <span class="lang-pill"><i class="lang-dot python"></i>Python</span>
+              </div>
+              <div class="project-cover-caption">
+                <span>下载 · 整理 · 播放 · 本地索引</span>
+                <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-title-row">
+                <h3 class="project-title">vidc</h3>
+                <span class="project-badge">vid-crawler</span>
+              </div>
+              <p class="project-desc">
+                粘贴链接即可下载的本地视频工具。支持主流平台、任意网页视频流与
+                需要登录的内容，带批量队列、画质与字幕控制，下载后自动归档，
+                所有数据只保存在本机。
+              </p>
+              <div class="project-tags">
+                <span>链接解析</span>
+                <span>任务队列</span>
+                <span>媒体库</span>
+                <span>本地优先</span>
+              </div>
+              <div class="project-meta">
+                <span class="meta-item">Python 3.10+</span>
+                <span class="meta-item">Apache-2.0</span>
+                <span class="meta-item">SQLite · FFmpeg</span>
+                <span class="spacer"></span>
+                <span class="go">查看项目
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRINCIPLES ============ -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-main">
+            <span class="eyebrow">02 / Principles</span>
+            <h2 class="section-title">我们怎么判断一个工具值得做</h2>
+          </div>
+        </div>
+
+        <div class="principles">
+          <article class="principle reveal">
+            <div class="principle-top">
+              <span class="principle-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13H11l-1 9 8.5-11H12l1-9Z"/></svg>
+              </span>
+              <span class="principle-index">01</span>
+            </div>
+            <h3>先解决自己的问题</h3>
+            <p>
+              每个项目都从真实工作中的痛点出发。只有自己每天在用的工具，
+              才值得开源给更多人。
+            </p>
+          </article>
+
+          <article class="principle reveal d1">
+            <div class="principle-top">
+              <span class="principle-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h13"/><circle cx="18" cy="17" r="2.5"/></svg>
+              </span>
+              <span class="principle-index">02</span>
+            </div>
+            <h3>打开就能用</h3>
+            <p>
+              拒绝只停留在 PPT 和演示视频。内置演示数据、零安装模式、
+              Docker 一键启动，把第一次运行的路径缩到最短。
+            </p>
+          </article>
+
+          <article class="principle reveal d2">
+            <div class="principle-top">
+              <span class="principle-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 12h6M12 9v6"/></svg>
+              </span>
+              <span class="principle-index">03</span>
+            </div>
+            <h3>开放、可改造</h3>
+            <p>
+              Apache-2.0 协议，代码结构与文档完整开放。你可以直接使用，
+              也可以 fork 成适合自己团队的样子。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section class="stats-band">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item reveal">
+            <div class="stat-value"><span>4</span><small> 个</small></div>
+            <div class="stat-label">持续维护的开源项目</div>
+          </div>
+          <div class="stat-item reveal d1">
+            <div class="stat-value"><span>14</span><small> 种</small></div>
+            <div class="stat-label">AI 流程节点类型</div>
+          </div>
+          <div class="stat-item reveal d2">
+            <div class="stat-value">3<small> 种形态</small></div>
+            <div class="stat-label">Web / 插件 / 桌面</div>
+          </div>
+          <div class="stat-item reveal d3">
+            <div class="stat-value">100<small>%</small></div>
+            <div class="stat-label">Apache-2.0 开源协议</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TECH MARQUEE ============ -->
+    <section class="section" style="padding-bottom: 40px;">
+      <div class="container">
+        <div class="section-head reveal" style="margin-bottom: 30px;">
+          <div class="section-head-main">
+            <span class="eyebrow">03 / Stack</span>
+            <h2 class="section-title">技术光谱</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span class="marquee-item"><i></i>Java 17</span>
+          <span class="marquee-item"><i></i>Spring Boot</span>
+          <span class="marquee-item"><i></i>Spring AI</span>
+          <span class="marquee-item"><i></i>React 18</span>
+          <span class="marquee-item"><i></i>TypeScript</span>
+          <span class="marquee-item"><i></i>Python</span>
+          <span class="marquee-item"><i></i>MySQL</span>
+          <span class="marquee-item"><i></i>Electron</span>
+          <span class="marquee-item"><i></i>MCP</span>
+          <span class="marquee-item"><i></i>CodeMirror</span>
+          <span class="marquee-item"><i></i>Docker</span>
+          <span class="marquee-item"><i></i>SQLite</span>
+          <span class="marquee-item"><i></i>Java 17</span>
+          <span class="marquee-item"><i></i>Spring Boot</span>
+          <span class="marquee-item"><i></i>Spring AI</span>
+          <span class="marquee-item"><i></i>React 18</span>
+          <span class="marquee-item"><i></i>TypeScript</span>
+          <span class="marquee-item"><i></i>Python</span>
+          <span class="marquee-item"><i></i>MySQL</span>
+          <span class="marquee-item"><i></i>Electron</span>
+          <span class="marquee-item"><i></i>MCP</span>
+          <span class="marquee-item"><i></i>CodeMirror</span>
+          <span class="marquee-item"><i></i>Docker</span>
+          <span class="marquee-item"><i></i>SQLite</span>
+        </div>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track reverse">
+          <span class="marquee-item"><i></i>RAG</span>
+          <span class="marquee-item"><i></i>DAG</span>
+          <span class="marquee-item"><i></i>JSON Schema</span>
+          <span class="marquee-item"><i></i>SSE</span>
+          <span class="marquee-item"><i></i>WebSocket</span>
+          <span class="marquee-item"><i></i>FFmpeg</span>
+          <span class="marquee-item"><i></i>Playwright</span>
+          <span class="marquee-item"><i></i>MyBatis</span>
+          <span class="marquee-item"><i></i>Thymeleaf</span>
+          <span class="marquee-item"><i></i>Vite</span>
+          <span class="marquee-item"><i></i>Zustand</span>
+          <span class="marquee-item"><i></i>Apache-2.0</span>
+          <span class="marquee-item"><i></i>RAG</span>
+          <span class="marquee-item"><i></i>DAG</span>
+          <span class="marquee-item"><i></i>JSON Schema</span>
+          <span class="marquee-item"><i></i>SSE</span>
+          <span class="marquee-item"><i></i>WebSocket</span>
+          <span class="marquee-item"><i></i>FFmpeg</span>
+          <span class="marquee-item"><i></i>Playwright</span>
+          <span class="marquee-item"><i></i>MyBatis</span>
+          <span class="marquee-item"><i></i>Thymeleaf</span>
+          <span class="marquee-item"><i></i>Vite</span>
+          <span class="marquee-item"><i></i>Zustand</span>
+          <span class="marquee-item"><i></i>Apache-2.0</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="about">
+          <div class="about-sticky reveal">
+            <span class="eyebrow">04 / About</span>
+            <h2 class="about-title">小社区，<br>认真做工具。</h2>
+            <p class="about-lead">
+              guonl 不是一个追求项目数量的开源组织。我们更愿意把每一个项目
+              做深、做完整，让它可以被长期使用。
+            </p>
+          </div>
+
+          <div class="about-content reveal d1">
+            <p>
+              <strong>guonl 开源社区</strong>由一线研发人员发起，关注那些
+              “每天都在重复、却总缺少趁手工具”的场景。这里的每个项目都经过
+              真实业务的打磨：APIFlow 来自接口管理与联调，MySQL Web Studio
+              来自日常查库，Spring AI Flow 来自 AI 业务编排，vidc 来自本地
+              媒体整理的琐碎需求。
+            </p>
+            <p>
+              我们相信开源不应该是“把代码扔上 GitHub”。一个合格的开源项目，
+              应该有清晰的定位、能跑起来的快速开始、完整的文档，以及持续
+              维护的承诺。这些标准，也是本站所有项目的起点。
+            </p>
+            <p>
+              如果你也在做类似的事情，欢迎从 issue、讨论或一个
+              <strong>Star</strong> 开始。所有项目均采用 Apache-2.0 协议，
+              可以自由使用、修改与分发。
+            </p>
+
+            <ul class="about-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                所有项目 Apache-2.0 开源
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                本地优先，数据不离开你的机器
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                完整文档与可复现的快速开始
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                持续迭代，欢迎 issue 与 PR
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="section" style="padding-top: 0; padding-bottom: 0;">
+      <div class="container">
+        <div class="cta reveal">
+          <div class="cta-inner">
+            <span class="eyebrow" style="justify-content: center;">Join the community</span>
+            <h2>一起把想法<br class="mobile-only">打磨成工具</h2>
+            <p>
+              如果这些项目对你有帮助，欢迎在 GitHub 上点一个 Star。
+              使用中遇到问题，或者有新的想法，也欢迎直接提 issue。
+            </p>
+            <div class="cta-actions">
+              <a class="btn btn-accent" href="https://github.com/guonl" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+                访问 GitHub
+              </a>
+              <a class="btn btn-ghost" href="projects/index.html">查看全部项目</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <img class="brand-mark" src="assets/images/mark.svg" alt="" width="34" height="34">
+            <span class="brand-copy">
+              <span class="brand-name">guonl</span>
+              <span class="brand-sub">Open Source</span>
+            </span>
+          </a>
+          <p>
+            把真实工作中的重复劳动，打磨成可以被更多人使用的开源工具。
+            全部项目基于 Apache-2.0 协议开放。
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="projects/index.html">全部项目</a></li>
+            <li><a href="index.html#about">社区理念</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Projects</h4>
+          <ul>
+            <li><a href="projects/api-manage-flow.html">APIFlow</a></li>
+            <li><a href="projects/mysql-web-studio.html">MySQL Web Studio</a></li>
+            <li><a href="projects/spring-ai-flow.html">Spring AI Flow</a></li>
+            <li><a href="projects/vid-crawler.html">vidc</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Elsewhere</h4>
+          <ul>
+            <li>
+              <a href="https://github.com/guonl" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+                GitHub
+              </a>
+            </li>
+            <li><a href="https://github.com/guonl/guonl-open-community" target="_blank" rel="noopener">本站源码</a></li>
+            <li><a href="https://github.com/guonl/guonl-open-community/issues" target="_blank" rel="noopener">问题反馈</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> guonl · 保留所有权利</span>
+        <span class="footer-status"><i></i>MADE FOR BUILDERS</span>
+        <span>Apache-2.0 <span class="dot">·</span> open.guonl.cn</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

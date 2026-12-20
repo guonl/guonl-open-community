@@ -1,0 +1,4 @@
+.tmp/
+.agent-browser/
+.DS_Store
+/.idea/

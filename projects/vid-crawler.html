@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>vidc — 粘贴链接即可下载的本地视频工具 | guonl 开源社区</title>
+  <meta name="description" content="vidc：本地视频下载器。支持主流平台与任意网页视频流，批量队列、画质与字幕控制、自动归档、内置播放器，任务与索引只保存在本机。">
+  <meta name="theme-color" content="#f5f4ef">
+  <link rel="canonical" href="https://open.guonl.cn/projects/vid-crawler.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/mark.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="vidc — 粘贴链接即可下载的本地视频工具">
+  <meta property="og:description" content="批量队列、画质与字幕控制、自动归档与内置播放器，所有数据只保存在本机。">
+  <meta property="og:url" content="https://open.guonl.cn/projects/vid-crawler.html">
+  <meta property="og:image" content="https://open.guonl.cn/assets/images/vidc-player.jpg">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("guonl-theme");
+        var dark = saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.setAttribute("data-theme", "dark");
+        window.__initialTheme = dark ? "dark" : "light";
+      } catch (e) { window.__initialTheme = "light"; }
+    })();
+  </script>
+</head>
+<body data-page="project">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html" aria-label="guonl 开源社区首页">
+        <img class="brand-mark" src="../assets/images/mark.svg" alt="" width="34" height="34">
+        <span class="brand-copy">
+          <span class="brand-name">guonl</span>
+          <span class="brand-sub">Open Source</span>
+        </span>
+      </a>
+      <nav aria-label="主导航">
+        <ul class="nav-links">
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="index.html" class="is-active">项目</a></li>
+          <li><a href="../index.html#about">理念</a></li>
+          <li><a href="https://github.com/guonl" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-github" href="https://github.com/guonl/guonl-vid-crawler" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="切换到深色模式">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-label="打开菜单">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="detail-hero">
+      <div class="container">
+        <nav class="breadcrumbs reveal" aria-label="面包屑">
+          <a href="../index.html">首页</a>
+          <span class="sep">/</span>
+          <a href="index.html">项目</a>
+          <span class="sep">/</span>
+          <span>vidc</span>
+        </nav>
+
+        <div class="detail-head">
+          <div class="reveal">
+            <h1 class="detail-title">vidc</h1>
+            <p class="detail-tagline">
+              粘贴链接即可下载的本地视频工具。解析、下载、归档、播放与检索，
+              一条完整链路，所有数据只留在你自己的机器上。
+            </p>
+            <div class="detail-badges">
+              <span class="badge"><i class="lang-dot python"></i>Python 3.10+</span>
+              <span class="badge">SQLite</span>
+              <span class="badge">FFmpeg</span>
+              <span class="badge">Local first</span>
+              <span class="badge">Apache-2.0</span>
+            </div>
+          </div>
+          <div class="detail-actions reveal d1">
+            <a class="btn btn-primary" href="https://github.com/guonl/guonl-vid-crawler" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+              查看源码
+            </a>
+            <a class="btn btn-ghost" href="#quickstart">快速开始</a>
+          </div>
+        </div>
+
+        <div class="detail-cover reveal d2">
+          <div class="browser-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="browser-url">127.0.0.1:8765 / library / player</span>
+          </div>
+          <img src="../assets/images/vidc-player.jpg" alt="vidc 内置播放器播放已下载视频">
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="detail-layout">
+        <div class="detail-main">
+          <section class="prose reveal">
+            <h2 class="block-title"><span class="idx">01</span>关于这个项目</h2>
+            <p>
+              视频下载工具的难点往往不在“下载”，而在下载之后：文件散落、
+              命名混乱、重复下载、想找的时候找不到。vidc 把这些环节连成一条
+              完整的本地流水线：<strong>解析预览 → 队列下载 → 自动归档 →
+              媒体库索引 → 内置播放</strong>。
+            </p>
+            <p>
+              解析层按顺序尝试 yt-dlp、站点适配器（抖音、任意网页视频）和
+              无头浏览器嗅探，尽可能覆盖不同站点；下载层负责音视频流合并、
+              断点续传、指数退避重试、限速与代理；归档层按
+              <code>{site}/{uploader}/{date}_{title} [{id}]</code> 模板整理，
+              按 ID 去重。
+            </p>
+            <p>
+              任务队列用 SQLite 持久化，崩溃或重启后自动恢复。所有任务、索引、
+              Cookie 都只保存在本机，不经过任何服务器。
+            </p>
+          </section>
+
+          <section class="reveal">
+            <h2 class="block-title"><span class="idx">02</span>核心能力</h2>
+            <div class="feature-grid">
+              <div class="feature-item">
+                <span class="feature-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>
+                </span>
+                <div>
+                  <h4>链接解析预览</h4>
+                  <p>标题、封面、时长与可选清晰度，先看后下，避免下错文件。</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <span class="feature-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>
+                </span>
+                <div>
+                  <h4>下载引擎</h4>
+                  <p>音视频分离流自动合并、断点续传、失败退避重试、限速与代理。</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <span class="feature-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18" cy="18" r="2.5"/></svg>
+                </span>
+                <div>
+                  <h4>持久化任务队列</h4>
+                  <p>SQLite 保存任务状态，重启自动恢复；全局与单站点并发可控。</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <span class="feature-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3V9Z"/></svg>
+                </span>
+                <div>
+                  <h4>批量与格式控制</h4>
+                  <p>多行链接、播放列表展开、重复去重；画质、容器、字幕与仅音频可选。</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <span class="feature-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v4H4zM14 15h6v4h-6z"/></svg>
+                </span>
+                <div>
+                  <h4>媒体库与播放器</h4>
+                  <p>关键词搜索、站点筛选、四种视图、封面缓存、在线播放与拖动进度。</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <span class="feature-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6l-8-3Z"/><path d="M9 12h6"/></svg>
+                </span>
+                <div>
+                  <h4>本地优先</h4>
+                  <p>任务、索引、Cookie 全部留在本机；四套界面主题，内置使用手册。</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="reveal">
+            <h2 class="block-title"><span class="idx">03</span>界面预览</h2>
+            <div class="gallery">
+              <figure class="is-wide">
+                <a class="shot" href="../assets/images/vidc-new-download.jpg" data-zoom aria-label="查看新建下载界面大图">
+                  <img src="../assets/images/vidc-new-download.jpg" alt="vidc 新建下载界面，支持多行链接与画质格式选择" loading="lazy">
+                </a>
+                <figcaption>新建下载：多行链接、画质 / 容器 / 字幕 / 目录一次性配置</figcaption>
+              </figure>
+              <figure>
+                <a class="shot" href="../assets/images/vidc-library.png" data-zoom aria-label="查看媒体库大图">
+                  <img src="../assets/images/vidc-library.png" alt="vidc 媒体库卡片视图" loading="lazy">
+                </a>
+                <figcaption>媒体库：搜索、站点筛选与卡片 / 列表 / 文件夹视图</figcaption>
+              </figure>
+              <figure>
+                <a class="shot" href="../assets/images/vidc-player.jpg" data-zoom aria-label="查看内置播放器大图">
+                  <img src="../assets/images/vidc-player.jpg" alt="vidc 内置播放器" loading="lazy">
+                </a>
+                <figcaption>内置播放器：支持 Range 请求，进度条可随意拖动</figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section id="quickstart" class="reveal">
+            <h2 class="block-title"><span class="idx">04</span>快速开始</h2>
+            <div class="code-card">
+              <div class="code-head">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span class="code-tab">bash · Python 3.10+</span>
+                <button class="copy-btn" type="button" data-copy="#vidc-start">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                  复制
+                </button>
+              </div>
+              <pre id="vidc-start"><code><span class="c"># 1. 创建虚拟环境并安装</span>
+cd guonl-vid-crawler
+python3 -m venv .venv
+.venv/bin/pip install -e .
+
+<span class="c"># 2. 环境诊断（ffmpeg / Playwright / Cookie / 目录权限）</span>
+.venv/bin/vidc doctor
+
+<span class="c"># 3. 启动 Web 界面</span>
+.venv/bin/vidc serve
+<span class="c"># → http://127.0.0.1:8765</span>
+
+<span class="c"># 或者只用命令行</span>
+.venv/bin/vidc add "https://www.bilibili.com/video/BV1xx411c7mD" -f 1080p
+.venv/bin/vidc list -w</code></pre>
+            </div>
+            <p style="margin-top:16px;font-size:13px;color:var(--ink-mute);">
+              如需网页嗅探，可额外安装 Playwright 与 Chromium：
+              <code>.venv/bin/pip install playwright &amp;&amp; .venv/bin/python -m playwright install chromium</code>。
+            </p>
+          </section>
+
+          <section class="reveal">
+            <h2 class="block-title"><span class="idx">05</span>技术栈</h2>
+            <div class="tech-chips">
+              <span class="tech-chip">Python 3.10+</span>
+              <span class="tech-chip">SQLite</span>
+              <span class="tech-chip">yt-dlp</span>
+              <span class="tech-chip">FFmpeg</span>
+              <span class="tech-chip">Playwright</span>
+              <span class="tech-chip">Click CLI</span>
+              <span class="tech-chip">Web UI</span>
+              <span class="tech-chip">systemd / Nginx</span>
+            </div>
+          </section>
+        </div>
+
+        <aside class="detail-aside reveal d1">
+          <div class="aside-card">
+            <h3>Project info</h3>
+            <dl class="aside-meta">
+              <div><dt>仓库</dt><dd>guonl-vid-crawler</dd></div>
+              <div><dt>主语言</dt><dd><i class="lang-dot python"></i>Python</dd></div>
+              <div><dt>协议</dt><dd>Apache-2.0</dd></div>
+              <div><dt>运行方式</dt><dd>本地 Web / CLI</dd></div>
+              <div><dt>状态</dt><dd>持续维护</dd></div>
+            </dl>
+            <div style="height:18px"></div>
+            <a class="btn btn-primary" href="https://github.com/guonl/guonl-vid-crawler" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+              查看源码
+            </a>
+            <p class="aside-note">所有任务与媒体索引均保存在本机。</p>
+          </div>
+
+          <div class="aside-card">
+            <h3>Resources</h3>
+            <ul class="aside-links">
+              <li><a href="https://github.com/guonl/guonl-vid-crawler#readme" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2V5Z"/><path d="M8 7h6M8 11h6"/></svg>
+                README 文档
+                <svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a></li>
+              <li><a href="https://github.com/guonl/guonl-vid-crawler/issues" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>
+                问题反馈
+                <svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a></li>
+              <li><a href="index.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                全部项目
+              </a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+
+      <nav class="detail-nav reveal" aria-label="项目导航">
+        <a href="spring-ai-flow.html">
+          <span class="nav-label">← Previous</span>
+          <span class="nav-name">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+            Spring AI Flow
+          </span>
+        </a>
+        <a class="next" href="api-manage-flow.html">
+          <span class="nav-label">Next →</span>
+          <span class="nav-name">
+            APIFlow
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="footer" style="margin-top:80px;">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html">
+            <img class="brand-mark" src="../assets/images/mark.svg" alt="" width="34" height="34">
+            <span class="brand-copy">
+              <span class="brand-name">guonl</span>
+              <span class="brand-sub">Open Source</span>
+            </span>
+          </a>
+          <p>把真实工作中的重复劳动，打磨成可以被更多人使用的开源工具。全部项目基于 Apache-2.0 协议开放。</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="../index.html">首页</a></li>
+            <li><a href="index.html">全部项目</a></li>
+            <li><a href="../index.html#about">社区理念</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Projects</h4>
+          <ul>
+            <li><a href="api-manage-flow.html">APIFlow</a></li>
+            <li><a href="mysql-web-studio.html">MySQL Web Studio</a></li>
+            <li><a href="spring-ai-flow.html">Spring AI Flow</a></li>
+            <li><a href="vid-crawler.html">vidc</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Elsewhere</h4>
+          <ul>
+            <li><a href="https://github.com/guonl" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://github.com/guonl/guonl-open-community" target="_blank" rel="noopener">本站源码</a></li>
+            <li><a href="https://github.com/guonl/guonl-open-community/issues" target="_blank" rel="noopener">问题反馈</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> guonl · 保留所有权利</span>
+        <span class="footer-status"><i></i>MADE FOR BUILDERS</span>
+        <span>Apache-2.0 <span class="dot">·</span> open.guonl.cn</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spring AI Flow — 可视化 DAG 的 AI 编排引擎 | guonl 开源社区</title>
+  <meta name="description" content="Spring AI Flow：把业务场景抽象为可视化 DAG 流程，14 种节点类型，支持串行、并行、条件分支与汇流聚合，内置 RAG 知识库、MCP 集成与运行观测。">
+  <meta name="theme-color" content="#f5f4ef">
+  <link rel="canonical" href="https://open.guonl.cn/projects/spring-ai-flow.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/mark.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Spring AI Flow — 可视化 DAG 的 AI 编排引擎">
+  <meta property="og:description" content="14 种节点、DAG 编排、RAG 知识库、MCP 集成与运行观测。">
+  <meta property="og:url" content="https://open.guonl.cn/projects/spring-ai-flow.html">
+  <meta property="og:image" content="https://open.guonl.cn/assets/images/spring-ai-flow-editor.jpg">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("guonl-theme");
+        var dark = saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.setAttribute("data-theme", "dark");
+        window.__initialTheme = dark ? "dark" : "light";
+      } catch (e) { window.__initialTheme = "light"; }
+    })();
+  </script>
+</head>
+<body data-page="project">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html" aria-label="guonl 开源社区首页">
+        <img class="brand-mark" src="../assets/images/mark.svg" alt="" width="34" height="34">
+        <span class="brand-copy">
+          <span class="brand-name">guonl</span>
+          <span class="brand-sub">Open Source</span>
+        </span>
+      </a>
+      <nav aria-label="主导航">
+        <ul class="nav-links">
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="index.html" class="is-active">项目</a></li>
+          <li><a href="../index.html#about">理念</a></li>
+          <li><a href="https://github.com/guonl" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-github" href="https://github.com/guonl/guonl-spring-ai-flow" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="切换到深色模式">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-label="打开菜单">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="detail-hero">
+      <div class="container">
+        <nav class="breadcrumbs reveal" aria-label="面包屑">
+          <a href="../index.html">首页</a>
+          <span class="sep">/</span>
+          <a href="index.html">项目</a>
+          <span class="sep">/</span>
+          <span>Spring AI Flow</span>
+        </nav>
+
+        <div class="detail-head">
+          <div class="reveal">
+            <h1 class="detail-title">Spring AI Flow</h1>
+            <p class="detail-tagline">
+              业务 × 大模型编排引擎。把业务场景抽象为可视化 DAG，
+              让节点与大模型、工具、知识库和子流程自由组合。
+            </p>
+            <div class="detail-badges">
+              <span class="badge"><i class="lang-dot java"></i>Java 17</span>
+              <span class="badge">Spring AI 2.0.1</span>
+              <span class="badge">MCP</span>
+              <span class="badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.8 6.3.8-4.7 4.4 1.3 6.2L12 17.9 6.4 20.2l1.3-6.2L3 9.6l6.3-.8Z"/></svg>
+                1 star
+              </span>
+              <span class="badge">Apache-2.0</span>
+            </div>
+          </div>
+          <div class="detail-actions reveal d1">
+            <a class="btn btn-primary" href="https://github.com/guonl/guonl-spring-ai-flow" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+              Star on GitHub
+            </a>
+            <a class="btn btn-ghost" href="#quickstart">快速开始</a>
+          </div>
+        </div>
+
+        <div class="detail-cover reveal d2">
+          <div class="browser-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="browser-url">localhost:8080 / flow / order-risk</span>
+          </div>
+          <img src="../assets/images/spring-ai-flow-editor.jpg" alt="Spring AI Flow 可视化 DAG 流程编辑器">
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="detail-layout">
+        <div class="detail-main">
+          <section class="prose reveal">
+            <h2 class="block-title"><span class="idx">01</span>关于这个项目</h2>
+            <p>
+              当业务开始同时使用文本理解、图片识别、知识检索和外部工具时，
+              代码里的调用链会迅速变成一团难以维护的 if-else。Spring AI Flow
+              选择把这条链路显式地画出来：<strong>业务场景 = 一张 DAG</strong>，
+              节点负责与大模型或工具交互，连线表达依赖与分支。
+            </p>
+            <p>
+              流程引擎采用入度驱动的拓扑调度，多个节点天然并行；
+              条件路由根据模型返回的 <code>{"route":"分支名"}</code> 激活下游连线；
+              失败会级联取消，节点默认 180 秒超时。提示词中的
+              <code>{{变量}}</code> 可以直接引用任意上游产出，甚至支持
+              <code>{{节点.json.字段.子字段}}</code> 下钻。
+            </p>
+            <p>
+              开箱提供 Web 编排画布、SSE 实时运行视图、运行历史、RAG 知识库、
+              MCP server / client，以及零安装的 H2 + mock 体验模式。
+            </p>
+          </section>
+
+          <section class="reveal">
+            <h2 class="block-title"><span class="idx">02</span>核心能力</h2>
+            <div class="feature-grid">
+              <div class="feature-item">
+                <span class="feature-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="8" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 10v2h11v-2M11.5 12v2"/></svg>
+                </span>
+                <div>
+                  <h4>14 种节点类型</h4>
+                  <p>文本、图片、JSON、Excel、组合、条件路由、循环、工具、知识检索、子流程、聚合、生图、审核、评估。</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <span class="feature-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.5 6h7M7.2 8.2 10.8 15.6M16.8 8.2l-3.6 7.4"/></svg>
+                </span>
+                <div>
+                  <h4>DAG 流程引擎</h4>
+                  <p>入度驱动拓扑调度，多节点并行；条件分支、汇流聚合、失败级联取消与节点超时。</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <span class="feature-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8M8 20h8M6 4v4l4 4-4 4v4M18 4v4l-4 4 4 4v4"/></svg>
+                </span>
+                <div>
+                  <h4>变量协议</h4>
+                  <p>{{变量}} 引用输入与任意上游产出，支持 JSON 路径下钻，未用变量自动追加上下文。</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <span class="feature-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M4 10h16M9 10v9"/></svg>
+                </span>
+                <div>
+                  <h4>输出契约</h4>
+                  <p>节点声明 JSON 字段契约，模型按契约结构化返回；解析失败自动重试，可配降级模型。</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <span class="feature-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6a8 4 0 0 1 16 0v12a8 4 0 0 1-16 0V6Z"/><path d="M4 6a8 4 0 0 0 16 0M4 12a8 4 0 0 0 16 0"/></svg>
+                </span>
+                <div>
+                  <h4>RAG 知识库</h4>
+                  <p>文档上传后异步分批向量化，实时进度；SimpleVectorStore 落盘，检索节点自动召回。</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <span class="feature-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/><path d="m4.9 4.9 2.8 2.8M16.3 16.3l2.8 2.8M19.1 4.9l-2.8 2.8M7.7 16.3l-2.8 2.8"/></svg>
+                </span>
+                <div>
+                  <h4>MCP 集成</h4>
+                  <p>已暴露流程可注册为 MCP 工具，也可通过 MCP 客户端调用外部工具。</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="reveal">
+            <h2 class="block-title"><span class="idx">03</span>界面预览</h2>
+            <div class="gallery">
+              <figure class="is-wide">
+                <a class="shot" href="../assets/images/spring-ai-flow-editor.jpg" data-zoom aria-label="查看流程编辑器大图">
+                  <img src="../assets/images/spring-ai-flow-editor.jpg" alt="可视化 DAG 流程编辑器画布" loading="lazy">
+                </a>
+                <figcaption>流程编辑器：可视化 DAG 画布，条件分支、并行与汇流聚合</figcaption>
+              </figure>
+              <figure>
+                <a class="shot" href="../assets/images/spring-ai-flow-knowledge.jpg" data-zoom aria-label="查看知识库页面大图">
+                  <img src="../assets/images/spring-ai-flow-knowledge.jpg" alt="RAG 知识库管理页面" loading="lazy">
+                </a>
+                <figcaption>RAG 知识库：上传、向量化进度与检索调试</figcaption>
+              </figure>
+              <figure>
+                <a class="shot" href="../assets/images/spring-ai-flow-runs.jpg" data-zoom aria-label="查看运行历史大图">
+                  <img src="../assets/images/spring-ai-flow-runs.jpg" alt="运行历史与统计指标" loading="lazy">
+                </a>
+                <figcaption>运行历史：成功率、平均耗时、Token 用量与逐条快照</figcaption>
+              </figure>
+              <figure class="is-wide">
+                <a class="shot" href="../assets/images/spring-ai-flow-assistant.jpg" data-zoom aria-label="查看 AI 助手大图">
+                  <img src="../assets/images/spring-ai-flow-assistant.jpg" alt="AI 助手会话页面" loading="lazy">
+                </a>
+                <figcaption>AI 助手：独立会话页，全站右下角另有悬浮入口</figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section id="quickstart" class="reveal">
+            <h2 class="block-title"><span class="idx">04</span>快速开始</h2>
+            <div class="code-card">
+              <div class="code-head">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span class="code-tab">bash · JDK 17+ / Maven 3.8+</span>
+                <button class="copy-btn" type="button" data-copy="#flow-start">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                  复制
+                </button>
+              </div>
+              <pre id="flow-start"><code><span class="c"># 零安装体验：H2 文件库 + mock 模型，不需要 MySQL 与密钥</span>
+git clone https://github.com/guonl/guonl-spring-ai-flow.git
+cd guonl-spring-ai-flow
+FLOW_DB=h2 FLOW_AI_PROVIDER=mock mvn spring-boot:run
+<span class="c"># → http://localhost:8080</span>
+
+<span class="c"># 使用真实模型（OpenAI 兼容端点，base-url 需以 /v1 结尾）</span>
+export FLOW_AI_PROVIDER=llm
+export OPENAI_API_KEY=sk-xxx
+export OPENAI_BASE_URL=https://your-gateway/v1
+mvn spring-boot:run
+
+<span class="c"># 或 Docker 一键拉起应用 + MySQL 8</span>
+docker compose up -d --build</code></pre>
+            </div>
+            <p style="margin-top:16px;font-size:13px;color:var(--ink-mute);">
+              生产环境建议使用 MySQL 8，并执行 sqls/01_ddl.sql 与 sqls/02_dml.sql；
+              首次启动也会自动写入示例流程。
+            </p>
+          </section>
+
+          <section class="reveal">
+            <h2 class="block-title"><span class="idx">05</span>技术栈</h2>
+            <div class="tech-chips">
+              <span class="tech-chip">Java 17</span>
+              <span class="tech-chip">Spring Boot 4.1.1</span>
+              <span class="tech-chip">Spring AI 2.0.1</span>
+              <span class="tech-chip">MySQL 8 / H2</span>
+              <span class="tech-chip">MyBatis</span>
+              <span class="tech-chip">Thymeleaf</span>
+              <span class="tech-chip">SSE</span>
+              <span class="tech-chip">MCP server / client</span>
+              <span class="tech-chip">Apache POI</span>
+              <span class="tech-chip">Docker Compose</span>
+            </div>
+          </section>
+        </div>
+
+        <aside class="detail-aside reveal d1">
+          <div class="aside-card">
+            <h3>Project info</h3>
+            <dl class="aside-meta">
+              <div><dt>仓库</dt><dd>guonl-spring-ai-flow</dd></div>
+              <div><dt>主语言</dt><dd><i class="lang-dot java"></i>Java</dd></div>
+              <div><dt>协议</dt><dd>Apache-2.0</dd></div>
+              <div><dt>Stars</dt><dd>1</dd></div>
+              <div><dt>状态</dt><dd>持续维护</dd></div>
+            </dl>
+            <div style="height:18px"></div>
+            <a class="btn btn-primary" href="https://github.com/guonl/guonl-spring-ai-flow" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+              查看源码
+            </a>
+            <p class="aside-note">如果这个项目对你有帮助，欢迎点一个 Star。</p>
+          </div>
+
+          <div class="aside-card">
+            <h3>Resources</h3>
+            <ul class="aside-links">
+              <li><a href="https://github.com/guonl/guonl-spring-ai-flow#readme" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2V5Z"/><path d="M8 7h6M8 11h6"/></svg>
+                README 文档
+                <svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a></li>
+              <li><a href="https://github.com/guonl/guonl-spring-ai-flow/issues" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>
+                问题反馈
+                <svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a></li>
+              <li><a href="index.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                全部项目
+              </a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+
+      <nav class="detail-nav reveal" aria-label="项目导航">
+        <a href="mysql-web-studio.html">
+          <span class="nav-label">← Previous</span>
+          <span class="nav-name">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+            MySQL Web Studio
+          </span>
+        </a>
+        <a class="next" href="vid-crawler.html">
+          <span class="nav-label">Next →</span>
+          <span class="nav-name">
+            vidc
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="footer" style="margin-top:80px;">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html">
+            <img class="brand-mark" src="../assets/images/mark.svg" alt="" width="34" height="34">
+            <span class="brand-copy">
+              <span class="brand-name">guonl</span>
+              <span class="brand-sub">Open Source</span>
+            </span>
+          </a>
+          <p>把真实工作中的重复劳动，打磨成可以被更多人使用的开源工具。全部项目基于 Apache-2.0 协议开放。</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="../index.html">首页</a></li>
+            <li><a href="index.html">全部项目</a></li>
+            <li><a href="../index.html#about">社区理念</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Projects</h4>
+          <ul>
+            <li><a href="api-manage-flow.html">APIFlow</a></li>
+            <li><a href="mysql-web-studio.html">MySQL Web Studio</a></li>
+            <li><a href="spring-ai-flow.html">Spring AI Flow</a></li>
+            <li><a href="vid-crawler.html">vidc</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Elsewhere</h4>
+          <ul>
+            <li><a href="https://github.com/guonl" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://github.com/guonl/guonl-open-community" target="_blank" rel="noopener">本站源码</a></li>
+            <li><a href="https://github.com/guonl/guonl-open-community/issues" target="_blank" rel="noopener">问题反馈</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> guonl · 保留所有权利</span>
+        <span class="footer-status"><i></i>MADE FOR BUILDERS</span>
+        <span>Apache-2.0 <span class="dot">·</span> open.guonl.cn</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>

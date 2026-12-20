@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>全部项目 — guonl 开源社区</title>
+  <meta name="description" content="guonl 开源社区的四个开源项目：APIFlow、MySQL Web Studio、Spring AI Flow 与 vidc。全部 Apache-2.0 开源。">
+  <meta name="theme-color" content="#f5f4ef">
+  <link rel="canonical" href="https://open.guonl.cn/projects/">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/mark.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="全部项目 — guonl 开源社区">
+  <meta property="og:description" content="APIFlow、MySQL Web Studio、Spring AI Flow 与 vidc，全部 Apache-2.0 开源。">
+  <meta property="og:url" content="https://open.guonl.cn/projects/">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("guonl-theme");
+        var dark = saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.setAttribute("data-theme", "dark");
+        window.__initialTheme = dark ? "dark" : "light";
+      } catch (e) { window.__initialTheme = "light"; }
+    })();
+  </script>
+</head>
+<body data-page="projects">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html" aria-label="guonl 开源社区首页">
+        <img class="brand-mark" src="../assets/images/mark.svg" alt="" width="34" height="34">
+        <span class="brand-copy">
+          <span class="brand-name">guonl</span>
+          <span class="brand-sub">Open Source</span>
+        </span>
+      </a>
+      <nav aria-label="主导航">
+        <ul class="nav-links">
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="index.html" class="is-active">项目</a></li>
+          <li><a href="../index.html#about">理念</a></li>
+          <li><a href="https://github.com/guonl" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-github" href="https://github.com/guonl" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="切换到深色模式">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-label="打开菜单">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-grid" style="opacity:.35"></div>
+        <div class="hero-glow hero-glow-a"></div>
+      </div>
+
+      <div class="container page-hero-inner">
+        <span class="eyebrow reveal">All Projects</span>
+        <h1 class="reveal">四个项目，<span class="grad-text">四种能力。</span></h1>
+        <p class="reveal d1">
+          每个项目都源自真实的研发场景，并且已经过持续迭代。选择你感兴趣的方向，
+          或者直接在 GitHub 上查看源码。
+        </p>
+
+        <div class="filter-bar reveal d2" data-filter-bar>
+          <button class="filter-chip is-active" type="button" data-filter="all">全部</button>
+          <button class="filter-chip" type="button" data-filter="java">Java</button>
+          <button class="filter-chip" type="button" data-filter="ts">TypeScript</button>
+          <button class="filter-chip" type="button" data-filter="python">Python</button>
+          <span class="filter-count" data-filter-count>显示 4 / 4 个项目</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 8px;">
+      <div class="container">
+        <div class="projects-grid">
+          <!-- APIFlow -->
+          <a class="project-card reveal" href="api-manage-flow.html" data-category="java">
+            <div class="project-cover">
+              <img src="../assets/images/api-manage-flow.svg" alt="APIFlow 接口调试与流程编排界面" loading="lazy">
+              <div class="project-cover-top">
+                <span class="project-index">01 / API PLATFORM</span>
+                <span class="lang-pill"><i class="lang-dot java"></i>Java</span>
+              </div>
+              <div class="project-cover-caption">
+                <span>接口调试 · 流程编排 · 网关鉴权</span>
+                <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-title-row">
+                <h3 class="project-title">APIFlow</h3>
+                <span class="project-badge">api-manage-flow</span>
+              </div>
+              <p class="project-desc">
+                开箱即用的 API 管理系统：自动收集接口、类 Postman 在线调试、
+                流程编排与 AI 辅助，附网关统一权限。
+              </p>
+              <div class="project-tags">
+                <span>接口采集</span>
+                <span>流程编排</span>
+                <span>AI 助手</span>
+                <span>网关鉴权</span>
+              </div>
+              <div class="project-meta">
+                <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.8 6.3.8-4.7 4.4 1.3 6.2L12 17.9 6.4 20.2l1.3-6.2L3 9.6l6.3-.8Z"/></svg>2</span>
+                <span class="meta-item">Apache-2.0</span>
+                <span class="spacer"></span>
+                <span class="go">查看项目
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- MySQL Web Studio -->
+          <a class="project-card reveal d1" href="mysql-web-studio.html" data-category="ts">
+            <div class="project-cover">
+              <img src="../assets/images/mysql-studio-query.jpg" alt="MySQL Web Studio 查询工作台" loading="lazy">
+              <div class="project-cover-top">
+                <span class="project-index">02 / DATABASE</span>
+                <span class="lang-pill"><i class="lang-dot ts"></i>TypeScript</span>
+              </div>
+              <div class="project-cover-caption">
+                <span>SQL WORKBENCH</span>
+                <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-title-row">
+                <h3 class="project-title">MySQL Web Studio</h3>
+                <span class="project-badge">database</span>
+              </div>
+              <p class="project-desc">
+                纯前端的 MySQL 客户端。库表浏览、SQL 执行、表设计器与导出，
+                内置 SQL AI 助手，支持 Web / 插件 / 桌面三种形态。
+              </p>
+              <div class="project-tags">
+                <span>React 18</span>
+                <span>CodeMirror 6</span>
+                <span>表设计器</span>
+                <span>SQL AI</span>
+              </div>
+              <div class="project-meta">
+                <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.8 6.3.8-4.7 4.4 1.3 6.2L12 17.9 6.4 20.2l1.3-6.2L3 9.6l6.3-.8Z"/></svg>3</span>
+                <span class="meta-item">Apache-2.0</span>
+                <span class="spacer"></span>
+                <span class="go">查看项目
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Spring AI Flow -->
+          <a class="project-card reveal" href="spring-ai-flow.html" data-category="java">
+            <div class="project-cover">
+              <img src="../assets/images/spring-ai-flow-editor.jpg" alt="Spring AI Flow 可视化 DAG 编排画布" loading="lazy">
+              <div class="project-cover-top">
+                <span class="project-index">03 / AI FLOW</span>
+                <span class="lang-pill"><i class="lang-dot java"></i>Java</span>
+              </div>
+              <div class="project-cover-caption">
+                <span>DAG ORCHESTRATION</span>
+                <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-title-row">
+                <h3 class="project-title">Spring AI Flow</h3>
+                <span class="project-badge">ai flow</span>
+              </div>
+              <p class="project-desc">
+                把业务场景抽象为可视化 DAG 的 AI 编排引擎。14 种节点、RAG 知识库、
+                MCP 集成与 SSE 实时运行观测。
+              </p>
+              <div class="project-tags">
+                <span>14 种节点</span>
+                <span>RAG</span>
+                <span>MCP</span>
+                <span>运行观测</span>
+              </div>
+              <div class="project-meta">
+                <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.8 6.3.8-4.7 4.4 1.3 6.2L12 17.9 6.4 20.2l1.3-6.2L3 9.6l6.3-.8Z"/></svg>1</span>
+                <span class="meta-item">Apache-2.0</span>
+                <span class="spacer"></span>
+                <span class="go">查看项目
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- vidc -->
+          <a class="project-card reveal d1" href="vid-crawler.html" data-category="python">
+            <div class="project-cover">
+              <img src="../assets/images/vidc-player.jpg" alt="vidc 内置视频播放器" loading="lazy">
+              <div class="project-cover-top">
+                <span class="project-index">04 / LOCAL MEDIA</span>
+                <span class="lang-pill"><i class="lang-dot python"></i>Python</span>
+              </div>
+              <div class="project-cover-caption">
+                <span>下载 · 整理 · 播放</span>
+                <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-title-row">
+                <h3 class="project-title">vidc</h3>
+                <span class="project-badge">vid-crawler</span>
+              </div>
+              <p class="project-desc">
+                粘贴链接即可下载的本地视频工具。批量队列、画质与字幕控制、
+                自动归档与内置播放器，所有数据只保存在本机。
+              </p>
+              <div class="project-tags">
+                <span>链接解析</span>
+                <span>任务队列</span>
+                <span>媒体库</span>
+                <span>本地优先</span>
+              </div>
+              <div class="project-meta">
+                <span class="meta-item">Python 3.10+</span>
+                <span class="meta-item">Apache-2.0</span>
+                <span class="spacer"></span>
+                <span class="go">查看项目
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </span>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="cta reveal" style="margin-top: 64px;">
+          <div class="cta-inner">
+            <span class="eyebrow">More to come</span>
+            <h2>下一个工具，正在路上</h2>
+            <p>
+              社区仍在持续构建。关注 GitHub，第一时间看到新项目与版本更新。
+            </p>
+            <div class="cta-actions">
+              <a class="btn btn-accent" href="https://github.com/guonl" target="_blank" rel="noopener">关注 GitHub</a>
+              <a class="btn btn-ghost" href="../index.html">返回首页</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html">
+            <img class="brand-mark" src="../assets/images/mark.svg" alt="" width="34" height="34">
+            <span class="brand-copy">
+              <span class="brand-name">guonl</span>
+              <span class="brand-sub">Open Source</span>
+            </span>
+          </a>
+          <p>
+            把真实工作中的重复劳动，打磨成可以被更多人使用的开源工具。
+            全部项目基于 Apache-2.0 协议开放。
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="../index.html">首页</a></li>
+            <li><a href="index.html">全部项目</a></li>
+            <li><a href="../index.html#about">社区理念</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Projects</h4>
+          <ul>
+            <li><a href="api-manage-flow.html">APIFlow</a></li>
+            <li><a href="mysql-web-studio.html">MySQL Web Studio</a></li>
+            <li><a href="spring-ai-flow.html">Spring AI Flow</a></li>
+            <li><a href="vid-crawler.html">vidc</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Elsewhere</h4>
+          <ul>
+            <li><a href="https://github.com/guonl" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://github.com/guonl/guonl-open-community" target="_blank" rel="noopener">本站源码</a></li>
+            <li><a href="https://github.com/guonl/guonl-open-community/issues" target="_blank" rel="noopener">问题反馈</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> guonl · 保留所有权利</span>
+        <span class="footer-status"><i></i>MADE FOR BUILDERS</span>
+        <span>Apache-2.0 <span class="dot">·</span> open.guonl.cn</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>
